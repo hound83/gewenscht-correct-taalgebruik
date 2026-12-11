@@ -11,7 +11,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/Taalmechanisme-GPT--6.2%20Sol-87673d?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
-![Status](https://img.shields.io/badge/Versie-1.5-69835b?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.5.1-69835b?style=flat-square)
 
 </div>
 
@@ -30,7 +30,7 @@ Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bew
 3. Onderwerp de schriftuur aan stilistisch redres. Er is vooralsnog geen toegangscode vereist.
 4. Kopieer of bewaar het resultaat.
 
-De MK IV heeft geen afzonderlijk instellingenpaneel: alle instellingen en de startknop zijn in de machine geïntegreerd. Op desktop staan de twee tekstvensters naast de machine, met intern scrollbare tekst; op mobiel wisselt men tussen invoer en uitvoer via twee tabs. De invoer begint leeg; een bescheiden demonstratiekeuze in de papierlade biedt optioneel drie voorbeeldteksten. De titel gebruikt decoratieve historische typografie. Vier Nixie-cijfers geven het gekozen jaar aan; buislampjes tonen invoer, verwerking, voltooiing en storing. Selecteer een tijdperk via de sectoren van de tijdschijf of de twee pijlknoppen. De volledige schijf draait naar het gekozen tijdperk, draait tijdens de conversie door en komt vervolgens tot stilstand op de gekozen stand.
+De MK IV heeft geen afzonderlijk instellingenpaneel: alle instellingen en de startknop zijn in de machine geïntegreerd. Op desktop staan de twee tekstvensters naast de machine, met intern scrollbare tekst; op mobiel wisselt men tussen invoer en uitvoer via twee tabs. De invoer begint leeg; er zijn geen demonstratieteksten of voorbeeldkeuzes. De titel gebruikt decoratieve historische typografie. Vier Nixie-cijfers geven het gekozen jaar aan; buislampjes tonen invoer, verwerking, voltooiing en storing. Selecteer een tijdperk via de sectoren van de tijdschijf of de twee pijlknoppen. De volledige schijf draait naar het gekozen tijdperk, draait tijdens de conversie door en komt vervolgens tot stilstand op de gekozen stand.
 
 De animaties visualiseren de wachttijd en het verschijnen van het antwoord; ze geven geen interne GPT-denkstappen of echte procentuele modelvoortgang weer. Voor gebruik zonder API is de samengestelde GPT-opdracht afzonderlijk te kopiëren.
 

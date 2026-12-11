@@ -17,15 +17,13 @@ function mobileView(view){machine.dataset.mobileView=view;$("inputTab").setAttri
 $("inputTab").addEventListener("click",()=>mobileView("input"));$("outputTab").addEventListener("click",()=>mobileView("output"));
 for(const id of ["length"]){const select=$(id);const update=()=>{select.title=select.selectedOptions[0]?.textContent||"";};select.addEventListener("change",update);update();}
 
-const demonstrations={thanks:"Top, bedankt! Had ik zelf op de kaart kunnen zien.",review:"Kun je dit nog even nakijken?",offer:"De offerte zit erbij. Graag ondertekenen en terugsturen."};
-$("demo").addEventListener("change",()=>{const choice=$("demo").value;$("demo").value="";if(!Object.hasOwn(demonstrations,choice))return;if(source.value.trim()&&!confirm("De huidige schriftuur vervangen door de demonstratietekst?"))return;source.value=demonstrations[choice];counts();source.focus();});
 $("clear").addEventListener("click",()=>{source.value="";counts();source.focus();});
 async function clipboard(text,button){try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent="Gekopieerd ✓";setTimeout(()=>button.textContent=old,1600);}catch{$("error").hidden=false;$("error").textContent="Kopiëren is niet beschikbaar. Selecteer de tekst handmatig."}}
 $("copy").addEventListener("click",()=>clipboard(result.value,$("copy")));
 $("prompt").addEventListener("click",()=>clipboard(makePrompt(config())+"\n\n"+source.value,$("prompt")));
 $("download").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([result.value],{type:"text/plain;charset=utf-8"}));a.download="gerectificeerde-schriftuur.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 function status(state,text,stage,pct){machine.dataset.state=state;mechanism.setRunning(state==="running");$("status").textContent=text;$("stage").textContent=stage;$("progressBar").style.width=pct+"%";document.querySelector(".progress").setAttribute("aria-valuetext",stage);}
-function lock(on){busy=on;for(const e of [source,$("era"),$("length"),$("demo"),$("clear"),...$("levels").children])e.disabled=on;refreshEra();counts();}
+function lock(on){busy=on;for(const e of [source,$("era"),$("length"),$("clear"),...$("levels").children])e.disabled=on;refreshEra();counts();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function reveal(text){if(matchMedia("(prefers-reduced-motion: reduce)").matches){result.value=text;return;}const chunks=text.match(/\S+\s*|\s+/g)||[text];const step=Math.max(1,Math.ceil(chunks.length/65));result.value="";for(let i=0;i<chunks.length;i+=step){result.value+=chunks.slice(i,i+step).join("");result.scrollTop=result.scrollHeight;await wait(22);}result.scrollTop=0;}
 run.addEventListener("click",async()=>{
