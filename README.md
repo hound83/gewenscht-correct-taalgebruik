@@ -9,9 +9,9 @@
 *Een tijd-woord-machine ter bevordering der schriftelijke betamelijkheid.*
 
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-![OpenAI](https://img.shields.io/badge/Taalmechanisme-OpenAI-87673d?style=flat-square)
+![OpenAI](https://img.shields.io/badge/Taalmechanisme-GPT--6.2%20Sol-87673d?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
-![Status](https://img.shields.io/badge/Versie-1.0-69835b?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.1-69835b?style=flat-square)
 
 </div>
 
@@ -71,7 +71,7 @@ flowchart LR
 
 ## Installatie en ingebruikneming
 
-Vereisten: Node.js, een Cloudflare-account en een OpenAI API-sleutel met API-tegoed. ChatGPT-abonnementen omvatten dit API-gebruik niet.
+Vereisten: Node.js, een Cloudflare-account en een OpenAI API-sleutel met API-tegoed. API-facturering staat los van ChatGPT. Bepaalde Pro- en Business-abonnementen bieden afzonderlijk te activeren API-tegoed.
 
 ```bash
 git clone https://github.com/hound83/gewenscht-correct-taalgebruik.git
@@ -84,7 +84,11 @@ npx wrangler secret put ACCESS_CODE
 
 Gebruik een lange willekeurige toegangscode. De Worker weigert conversies zolang een van beide secrets ontbreekt. Voeg nooit echte sleutels toe aan Git. Voor publiek gebruik: configureer tevens Cloudflare rate limiting of Cloudflare Access om misbruik en API-kosten te beperken. De toegangscode wordt niet opgeslagen door de browsercode.
 
-Lokaal: maak een bestand `.dev.vars` met `OPENAI_API_KEY=...` en `ACCESS_CODE=...` en gebruik `npx wrangler dev`. Het standaardmodel is `gpt-4.1-mini`; pas dit desgewenst aan in `wrangler.toml`.
+### Contingentering der rectificaties
+
+De server reserveert vóór iedere GPT-aanroep één plaats in een centraal, persistent quotum (SQLite Durable Object). Standaard zijn 20 pogingen per UTC-dag en 100 per UTC-kalendermaand toegestaan, voor alle bezoekers gezamenlijk. Ook mislukte upstream-aanroepen tellen mee. De quota zijn via `DAILY_CONVERSIONS` en `MONTHLY_CONVERSIONS` in `wrangler.toml` aanpasbaar; 0 blokkeert alle aanvragen. De invoer is beperkt tot 6000 tekens / 12000 UTF-8 bytes, de uitvoer inclusief redeneertokens tot 4000 tokens. De quota beperken het aantal aanvragen, maar vormen geen exact dollarbudget. Configureer daarnaast een afzonderlijk OpenAI-project met een afgedwongen bestedingslimiet, indien beschikbaar, en schakel automatisch opwaarderen uit. OpenAI-limieten kunnen vertraagd worden gehandhaafd. De Durable Object-binding en SQLite-migratie worden automatisch door Wrangler aangemaakt.
+
+Lokaal: maak een bestand `.dev.vars` met `OPENAI_API_KEY=...` en `ACCESS_CODE=...` en gebruik `npx wrangler dev`. Het standaardmodel is `gpt-6.2-sol` met redeneerinspanning `low`; pas dit desgewenst aan in `wrangler.toml`.
 
 De ingevoerde tekst wordt aan OpenAI verzonden voor verwerking met `store: false`; dit is geen garantie dat er geen tijdelijke service- of beveiligingslogs bestaan. Vermijd vertrouwelijke tekst als het beleid van uw organisatie dit niet toestaat.
 
