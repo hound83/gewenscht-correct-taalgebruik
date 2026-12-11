@@ -11,7 +11,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/Taalmechanisme-GPT--6.2%20Sol-87673d?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
-![Status](https://img.shields.io/badge/Versie-1.5.1-69835b?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.5.2-69835b?style=flat-square)
 
 </div>
 
@@ -40,8 +40,8 @@ Alle standen blijven absurdistisch hoogdravend. Nul is gelijkwaardig, niet alled
 
 | Stand | Benaming | Uitwerking |
 | --- | --- | --- |
-| +2 | Onwankelbare gezagsveronderstelling | Zeer gezaghebbend, ceremonieel en minzaam neerbuigend. |
-| +1 | Welwillende bovengeschiktheidsbetuiging | Hoffelijk, beslist en bovengesteld. |
+| +2 | Onverbloemde hooghartigheidsbetrachting | Nors, aristocratisch afstandelijk en uitgesproken neerbuigend; de ander mag zich vereerd achten met de enkele mededeeling. |
+| +1 | Minzame superioriteitsdemonstratie | Gereserveerde hoffelijkheid van bovenaf, zelfingenomenheid en lichte norsheid. |
 | 0 | Buitensporige collegialiteitsbetrachting | Absurdistisch deftig tussen gelijkwaardige collega's. |
 | −1 | Buitensporige wellevendheidsbetrachting | Hoogdravende bescheidenheid. |
 | −2 | Verregaande onderdanigheidsbetuiging | Archaïsch en kruiperig. |

@@ -1,5 +1,5 @@
 import {initMechanism} from "./mechanism.js?v=1.5";
-import {levels,eras,lengths,makePrompt} from "./settings.js?v=1.5";
+import {levels,eras,lengths,makePrompt} from "./settings.js?v=1.5.2";
 const $=id=>document.getElementById(id);
 const source=$("source"),result=$("result"),machine=$("machine"),run=$("run");
 let level="0",busy=false,epoch=0;
