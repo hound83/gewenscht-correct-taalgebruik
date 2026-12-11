@@ -1,22 +1,56 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201a17"><meta name="description" content="Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid."><title>Gewenscht Correct Taalgebruik</title><link rel="icon" href="/machine.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"></head>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201a17"><meta name="description" content="Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid.">
+<title>Gewenscht Correct Taalgebruik</title>
+<link rel="icon" href="/machine.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"><link rel="stylesheet" href="/compact.css">
+</head>
 <body><main class="shell">
-<header class="mast"><div class="seal">G<span>·</span>C<span>·</span>T</div><div><div class="eyebrow">Bureau voor chronolinguïstisch redres · Est. MCMXIV</div><h1>Gewenscht Correct Taalgebruik</h1><p>Een tijd-woord-machine ter bevordering der schriftelijke betamelijkheid.</p></div><div class="plate">INSTRUMENT<br>№ 0001</div></header>
-<div class="motto-strip"><span>✦</span> Het betaamt den mensch zich behoorlijk uit te drukken. <span>✦</span></div><section class="console" aria-label="Instellingen"><div class="section-title"><span>01</span> Bedieningspaneel</div><div class="controls"><div class="levelbox"><label>Mate der stilistische interventie</label><div id="levels" class="levels" role="group" aria-label="Taalniveau"></div><p id="levelDescription" class="hint"></p></div><div class="selectors"><label for="era">Tijdperk der spelling</label><select id="era"></select><label for="length">Omvang der schriftuur</label><select id="length"></select><label for="format">Correspondentievorm</label><select id="format"></select></div></div></section>
-<section class="machine" id="machine" data-state="idle"><div class="section-title"><span>02</span> Chronolinguïstische conversiekamer <span class="status"><i></i><b id="status">In afwachting</b></span></div>
-<div class="transit"><div class="paper inputpaper"><div class="paperhead"><span>OORSPRONKELIJKE SCHRIFTUUR</span><span id="counter">0 / 6000</span></div><textarea id="source" aria-label="Oorspronkelijke schriftuur" maxlength="6000" placeholder="Gelieve alhier uwe ongecorrigeerde bewoordingen in te voeren…">Top, bedankt! Had ik zelf op de kaart kunnen zien.</textarea><div class="paperfoot"><button id="sample" class="quiet" type="button">Proefschriftuur</button><button id="clear" class="quiet" type="button">Wissen</button></div></div>
+<header class="mast">
+<div class="seal" aria-hidden="true">G<span>·</span>C<span>·</span>T</div>
+<div class="mast-text"><div class="eyebrow">Bureau voor chronolinguïstisch redres · Est. MCMXIV</div>
+<h1>Gewenscht Correct Taalgebruik</h1><p>Een tijd-woord-machine ter bevordering der schriftelijke betamelijkheid.</p></div>
+<div class="plate"><span>INSTRUMENT № 001 · MK III</span><em>Het betaamt den mensch zich behoorlijk uit te drukken.</em></div>
+</header>
+<section class="machine" id="machine" data-state="idle" data-mobile-view="input" aria-label="Chronolinguïstische conversiekamer">
+<div class="mobile-tabs" role="group" aria-label="Schriftuurvenster"><button id="inputTab" type="button" aria-controls="inputPaper" aria-pressed="true">Oorspronkelijk</button><button id="outputTab" type="button" aria-controls="outputPaper" aria-pressed="false">Gerectificeerd</button></div>
+<div class="transit">
+<div class="paper inputpaper" id="inputPaper">
+<div class="paperhead"><span>01 · OORSPRONKELIJKE SCHRIFTUUR</span><span id="counter">0 / 6000</span></div>
+<textarea id="source" aria-label="Oorspronkelijke schriftuur" maxlength="6000" placeholder="Gelieve alhier uwe ongecorrigeerde bewoordingen in te voeren…"></textarea>
+<div class="paperfoot"><button id="clear" class="quiet" type="button">Wissen</button><button id="prompt" class="quiet prompt" type="button" title="Kopieer de samengestelde opdracht voor handmatig gebruik in ChatGPT">GPT-opdracht kopiëren</button></div>
+</div>
 <div class="engine"><div class="mechanism">
-<div class="machineplate"><span>CHRONO · LEXICA</span><small>FABRIKAAT № 001 · MK II / 1.3</small></div>
-<div class="wheel-instruction">Kies een tijdperk op de schijf</div><svg id="timewheel" class="timewheel" viewBox="0 0 260 260" role="group" aria-label="Tijdperkenschijf: kies een der vijf tijdperken"></svg>
-<div class="dial-window"><span>GEKOZEN TIJDTABULA</span><strong id="year">1914</strong><small id="eraShort">1910–1918</small></div>
-<div class="era-controls"><button id="eraOlder" type="button" title="Ouder tijdperk" aria-label="Ouder tijdperk">‹</button><span id="eraReadout"></span><button id="eraNewer" type="button" title="Nieuwer tijdperk" aria-label="Nieuwer tijdperk">›</button></div>
-<div class="gearbox" aria-hidden="true"><svg id="gearwheel" viewBox="0 0 260 116"></svg><div class="gear-caption"><i></i> AANDRIJVING · OVERBRENGING <i></i></div></div>
+<div class="machineplate"><span>CHRONO · LEXICA</span><span class="status"><i></i><b id="status">In afwachting</b></span></div>
+<div class="wheel-assembly">
+<div class="wheel-bay"><div class="instrument-label">Tijdperk der spelling</div><svg id="timewheel" class="timewheel" viewBox="0 0 260 260" role="group" aria-label="Tijdperkenschijf: kies een der vijf tijdperken"></svg></div>
+<div class="drive-bay"><div class="dial-window"><span>TIJDTABULA</span><strong id="year">1914</strong><small id="eraShort">1910–1918</small></div>
+<div class="gearbox" aria-hidden="true"><svg id="gearwheel" viewBox="0 0 260 116"></svg><div class="gear-caption"><i></i> AANDRIJVING <i></i></div></div>
 <div class="lexical-belt" aria-hidden="true"><div class="belt-track"><span>A a · B b · C c · Æ æ · ſ s · IJ ij · CH sch · OE oe · </span><span>A a · B b · C c · Æ æ · ſ s · IJ ij · CH sch · OE oe · </span></div></div>
-<div class="flow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="engraving">Gemeenzaamheid in.<br>Wellevendheid uit.</div>
+</div>
+</div>
+<select id="era" hidden aria-label="Tijdperk der spelling"></select>
+<div class="era-controls"><button id="eraOlder" type="button" title="Ouder tijdperk" aria-label="Ouder tijdperk">‹</button><span id="eraReadout" aria-live="polite"></span><button id="eraNewer" type="button" title="Nieuwer tijdperk" aria-label="Nieuwer tijdperk">›</button></div>
+<div class="control-deck">
+<div class="levelbox"><div class="instrument-label" id="levelLabel">Mate der stilistische interventie</div><div id="levels" class="levels" role="group" aria-labelledby="levelLabel"></div><p id="levelDescription" class="hint" aria-live="polite"></p></div>
+<div class="selector-row"><label for="length">Omvang</label><select id="length"></select></div>
+<div class="selector-row"><label for="format">Vorm</label><select id="format"></select></div>
+</div>
+<button id="run" class="lever" type="button"><span aria-hidden="true">⚙</span> Onderwerp aan stilistisch redres</button>
+<div class="progress" role="progressbar" aria-label="Conversie-indicatie" aria-valuetext="In afwachting"><div id="progressBar"></div></div>
+<div class="stage" id="stage" role="status" aria-live="polite">De machine verkeert in ruste.</div>
+<p class="error" id="error" role="alert" hidden></p>
+<div class="engraving">Gemeenzaamheid in · Wellevendheid uit.</div>
 </div></div>
-<div class="paper outputpaper"><div class="paperhead"><span>GERECTIFICEERDE SCHRIFTUUR</span><span id="outcount">—</span></div><textarea id="result" aria-label="Gerectificeerde schriftuur" readonly placeholder="Alhier zal de gerectificeerde schriftuur verschijnen…"></textarea><div class="paperfoot"><button id="copy" class="quiet" type="button" disabled>Kopiëren</button><button id="download" class="quiet" type="button" disabled>Bewaren .txt</button></div></div></div>
-<div class="progress" role="progressbar" aria-label="Conversie-indicatie" aria-valuetext="In afwachting"><div id="progressBar"></div></div><div class="stage" id="stage" role="status" aria-live="polite">De machine verkeert in ruste.</div>
-<div class="actions"><button id="run" class="lever" type="button"><span>⚙</span> Onderwerp aan stilistisch redres</button><button id="prompt" class="quiet prompt" type="button">GPT-opdracht kopiëren ↗</button></div><div class="proverbs"><span>Geen gemeenzaamheid zonder redres.</span><span>Deemoed vóór voortvarendheid.</span><span>Wellevendheid kent geene tijdsgrens.</span></div><p class="privacy-note"><span id="quotaReadout">Vrije toegang · gezamenlijk conversiecontingent: 50 per dag, 500 per maand.</span> · De schriftuur wordt via de API verwerkt; persoonlijke ChatGPT-gesprekken worden niet ingelezen.</p><p class="error" id="error" role="alert" hidden></p></section>
-<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · MK II ↗</a></footer>
+<div class="paper outputpaper" id="outputPaper">
+<div class="paperhead"><span>02 · GERECTIFICEERDE SCHRIFTUUR</span><span id="outcount">—</span></div>
+<textarea id="result" aria-label="Gerectificeerde schriftuur" readonly placeholder="Alhier zal de gerectificeerde schriftuur verschijnen…"></textarea>
+<div class="paperfoot"><button id="copy" class="quiet" type="button" disabled>Kopiëren</button><button id="download" class="quiet" type="button" disabled>Bewaren .txt</button></div>
+</div>
+</div>
+<div class="machine-footer"><div class="proverbs"><span>Geen gemeenzaamheid zonder redres.</span><span>Deemoed vóór voortvarendheid.</span><span>Wellevendheid kent geene tijdsgrens.</span></div><p class="privacy-note"><span id="quotaReadout">Gezamenlijk contingent: 50 per dag · 500 per maand</span><span class="privacy-detail"> · Tekst via GPT-API; geene toegang tot persoonlijke chats.</span></p></div>
+</section>
+<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · v1.4 ↗</a></footer>
 </main><script type="module" src="/app.js"></script></body></html>

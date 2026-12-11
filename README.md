@@ -11,7 +11,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/Taalmechanisme-GPT--6.2%20Sol-87673d?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
-![Status](https://img.shields.io/badge/Versie-1.3-69835b?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.4-69835b?style=flat-square)
 
 </div>
 
@@ -26,11 +26,11 @@ Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bew
 ## Bedieningsvoorschriften
 
 1. Voer de oorspronkelijke tekst in.
-2. Selecteer het vereischte taalniveau, tijdperk, de omvang en correspondentievorm.
+2. Stel het vereischte taalniveau (I–IV), tijdperk, de omvang en correspondentievorm rechtstreeks op het centrale mechaniek in.
 3. Onderwerp de schriftuur aan stilistisch redres. Er is vooralsnog geen toegangscode vereist.
 4. Kopieer of bewaar het resultaat.
 
-Selecteer een tijdperk via de keuzelijst, de sectoren van de tijdschijf of de twee pijlknoppen. De volledige schijf draait naar het gekozen tijdperk, draait tijdens de conversie door en komt vervolgens tot stilstand op de gekozen stand.
+De MK III heeft geen afzonderlijk instellingenpaneel: alle instellingen en de startknop zijn in de machine geïntegreerd. Op desktop staan de twee tekstvensters naast de machine, met intern scrollbare tekst; op mobiel wisselt men tussen invoer en uitvoer via twee tabs. De proefschriftuurknop en vooraf ingevulde voorbeeldtekst zijn verwijderd. Selecteer een tijdperk via de sectoren van de tijdschijf of de twee pijlknoppen. De volledige schijf draait naar het gekozen tijdperk, draait tijdens de conversie door en komt vervolgens tot stilstand op de gekozen stand.
 
 De animaties visualiseren de wachttijd en het verschijnen van het antwoord; ze geven geen interne GPT-denkstappen of echte procentuele modelvoortgang weer. Voor gebruik zonder API is de samengestelde GPT-opdracht afzonderlijk te kopiëren.
 
@@ -102,6 +102,7 @@ public/
   app.js           Conversie en animaties
   mechanism.js     Draaibare tijdschijf en gekoppelde raderen
   mechanism.css    Verfijnde behuizing, gravures en animaties
+  compact.css      MK III: geïntegreerde bediening en mobiele tabs
   settings.js      Taalstanden, tijdperken en GPT-instructies
   machine.svg      Embleem
 src/

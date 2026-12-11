@@ -5,22 +5,25 @@ const source=$("source"),result=$("result"),machine=$("machine"),run=$("run");
 let level="2",busy=false,epoch=0;
 function fill(id,items,initial){const el=$(id);for(const [v,t] of items){const o=document.createElement("option");o.value=v;o.textContent=t;el.append(o);}el.value=initial;}
 fill("era",eras,"ww1");fill("length",lengths,"normal");fill("format",formats,"auto");
-for(const [i,t] of levels){const b=document.createElement("button");b.type="button";const numeral=document.createElement("b");numeral.textContent=["I","II","III","IV"][Number(i)-1];b.append(numeral,document.createTextNode(t));b.dataset.level=i;b.addEventListener("click",()=>{level=i;refreshLevel();});$("levels").append(b);}
-function refreshLevel(){for(const b of $("levels").children)b.setAttribute("aria-pressed",String(b.dataset.level===level));$("levelDescription").textContent=levels.find(x=>x[0]===level)[2];}
+for(const [i,t,description] of levels){const b=document.createElement("button");b.type="button";b.textContent=["I","II","III","IV"][Number(i)-1];b.title=t+" — "+description;b.setAttribute("aria-label",t);b.dataset.level=i;b.addEventListener("click",()=>{level=i;refreshLevel();});$("levels").append(b);}
+function refreshLevel(){for(const b of $("levels").children)b.setAttribute("aria-pressed",String(b.dataset.level===level));const current=levels.find(x=>x[0]===level);$("levelDescription").textContent=current[1];$("levelDescription").title=current[2];}
 const mechanism=initMechanism({select:$("era"),eras,isBusy:()=>busy});
 function refreshEra(){mechanism.sync();}
 refreshLevel();refreshEra();$("era").addEventListener("change",refreshEra);
 function config(){return{level,era:$("era").value,length:$("length").value,format:$("format").value};}
 function counts(){ $("counter").textContent=source.value.length+" / 6000";$("outcount").textContent=result.value?result.value.trim().split(/\s+/).length+" woorden":"—";run.disabled=busy||!source.value.trim();run.setAttribute("aria-busy",String(busy));$("copy").disabled=busy||!result.value;$("download").disabled=busy||!result.value;$("prompt").disabled=busy||!source.value.trim();}
 source.addEventListener("input",counts);counts();
-$("sample").addEventListener("click",()=>{source.value="Top, bedankt! Had ik zelf op de kaart kunnen zien.";counts();});
+function mobileView(view){machine.dataset.mobileView=view;$("inputTab").setAttribute("aria-pressed",String(view==="input"));$("outputTab").setAttribute("aria-pressed",String(view==="output"));}
+$("inputTab").addEventListener("click",()=>mobileView("input"));$("outputTab").addEventListener("click",()=>mobileView("output"));
+for(const id of ["length","format"]){const select=$(id);const update=()=>{select.title=select.selectedOptions[0]?.textContent||"";};select.addEventListener("change",update);update();}
+
 $("clear").addEventListener("click",()=>{source.value="";counts();source.focus();});
 async function clipboard(text,button){try{await navigator.clipboard.writeText(text);const old=button.textContent;button.textContent="Gekopieerd ✓";setTimeout(()=>button.textContent=old,1600);}catch{$("error").hidden=false;$("error").textContent="Kopiëren is niet beschikbaar. Selecteer de tekst handmatig."}}
 $("copy").addEventListener("click",()=>clipboard(result.value,$("copy")));
 $("prompt").addEventListener("click",()=>clipboard(makePrompt(config())+"\n\n"+source.value,$("prompt")));
 $("download").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([result.value],{type:"text/plain;charset=utf-8"}));a.download="gerectificeerde-schriftuur.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 function status(state,text,stage,pct){machine.dataset.state=state;mechanism.setRunning(state==="running");$("status").textContent=text;$("stage").textContent=stage;$("progressBar").style.width=pct+"%";document.querySelector(".progress").setAttribute("aria-valuetext",stage);}
-function lock(on){busy=on;for(const e of [source,$("era"),$("length"),$("format"),$("sample"),$("clear"),...$("levels").children])e.disabled=on;refreshEra();counts();}
+function lock(on){busy=on;for(const e of [source,$("era"),$("length"),$("format"),$("clear"),...$("levels").children])e.disabled=on;refreshEra();counts();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function reveal(text){if(matchMedia("(prefers-reduced-motion: reduce)").matches){result.value=text;return;}const chunks=text.match(/\S+\s*|\s+/g)||[text];const step=Math.max(1,Math.ceil(chunks.length/65));result.value="";for(let i=0;i<chunks.length;i+=step){result.value+=chunks.slice(i,i+step).join("");result.scrollTop=result.scrollHeight;await wait(22);}result.scrollTop=0;}
 run.addEventListener("click",async()=>{
@@ -32,7 +35,7 @@ const timers=stages.map(([ms,p,t])=>setTimeout(()=>{if(id===epoch&&busy)status("
 try{
 const response=await fetch("/api/rewrite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...config(),text:source.value}),signal:AbortSignal.timeout(130000)});
 const data=await response.json();if(!response.ok||!data.text)throw Error(data.error||"Geen schriftuur ontvangen.");
-if(Number.isInteger(data.remainingToday)&&Number.isInteger(data.remainingMonth))$("quotaReadout").textContent="Resterend gezamenlijk contingent: "+data.remainingToday+" heden · "+data.remainingMonth+" deze maand";timers.forEach(clearTimeout);status("running","Rectificatie","De gerectificeerde bewoordingen worden te boek gesteld…",94);await reveal(data.text);status("done","Voltooid","De schriftuur is naar bevind van zaken gerectificeerd.",100);
+if(Number.isInteger(data.remainingToday)&&Number.isInteger(data.remainingMonth))$("quotaReadout").textContent="Resterend gezamenlijk contingent: "+data.remainingToday+" heden · "+data.remainingMonth+" deze maand";timers.forEach(clearTimeout);mobileView("output");status("running","Rectificatie","De gerectificeerde bewoordingen worden te boek gesteld…",94);await reveal(data.text);status("done","Voltooid","De schriftuur is naar bevind van zaken gerectificeerd.",100);
 }catch(e){status("error","Storing","De machine behoeft nadere consideratie.",0);$("error").textContent=e.name==="TimeoutError"?"De wachttijd is verstreken. Gelieve het wederom te beproeven.":e.message;$("error").hidden=false;}
 finally{timers.forEach(clearTimeout);lock(false);}
 });
