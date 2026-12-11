@@ -1,0 +1,111 @@
+<div align="center">
+
+<img src="public/machine.svg" width="100" alt="Chronolinguïstisch instrument">
+
+# Gewenscht Correct Taalgebruik
+
+### Bureau voor chronolinguïstisch redres · Est. MCMXIV
+
+*Een tijd-woord-machine ter bevordering der schriftelijke betamelijkheid.*
+
+![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![OpenAI](https://img.shields.io/badge/Taalmechanisme-OpenAI-87673d?style=flat-square)
+![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.0-69835b?style=flat-square)
+
+</div>
+
+---
+
+## De inrichting der machine
+
+Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bewoordingen worden omgesmeed tot keurige schriftuur. Messing, perkament, een tijdmeter, draaiende tandwielen en een geanimeerde uitvoer begeleiden een daadwerkelijke GPT-herschrijving.
+
+**Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.**
+
+## Bedieningsvoorschriften
+
+1. Voer de oorspronkelijke tekst in.
+2. Selecteer het vereischte taalniveau, tijdperk, de omvang en correspondentievorm.
+3. Voer de toegangscode in en onderwerp de schriftuur aan stilistisch redres.
+4. Kopieer of bewaar het resultaat.
+
+De animaties visualiseren de wachttijd en het verschijnen van het antwoord; ze geven geen interne GPT-denkstappen of echte procentuele modelvoortgang weer. Voor gebruik zonder API is de samengestelde GPT-opdracht afzonderlijk te kopiëren.
+
+### Vier maten van stilistische interventie
+
+| Stand | Benaming | Uitwerking |
+| --- | --- | --- |
+| I | Betamelijkheidsbevordering | Deftig en nog gangbaar. |
+| II | Buitensporige wellevendheidsbetrachting | Omstandig en buitenproportioneel beleefd. |
+| III | Verregaande onderdanigheidsbetuiging | Archaïsch en schuldbewust. |
+| IV | Onvoorwaardelijke zelfverloochening | Tot de toestemming voor de eigen afsluiting toe. |
+
+### Tijdperken der spelling
+
+| Tijdperk | Oriëntatie |
+| --- | --- |
+| Het tijdperk der autocorrectie | Heden |
+| De dagen van carbonpapier en wederopbouw | 1950–1970 |
+| De dagen van Frans Ferdinand | 1910–1918 |
+| Toen de stoomtrein nog ontzag inboezemde | 1865–1890 |
+| Ten tijde van trekschuit en ganzenveer | 1805–1830 |
+
+Historische spelling is een door GPT gegenereerde benadering, geen gegarandeerd filologisch correcte transcriptie.
+
+## Technische verantwoording
+
+```mermaid
+flowchart LR
+    A["Oorspronkelijke schriftuur"] --> B["Taalniveau + tijdperk"]
+    B --> C["Cloudflare Worker"]
+    C --> D["OpenAI Responses API"]
+    D --> E["Gerectificeerde schriftuur"]
+```
+
+- **Frontend:** HTML, CSS, vanilla JavaScript; geen buildstap of externe fonts.
+- **Backend:** Cloudflare Worker met statische assets.
+- **Taalmechanisme:** OpenAI Responses API, configureerbaar model via `OPENAI_MODEL`.
+- **Toegangsbeveiliging:** server-side controle van een geheime toegangscode; API-sleutel uitsluitend in Worker secrets.
+- **Toegankelijkheid:** toetsenbordbediening, statusmeldingen, responsive ontwerp en ondersteuning voor reduced motion.
+
+## Installatie en ingebruikneming
+
+Vereisten: Node.js, een Cloudflare-account en een OpenAI API-sleutel met API-tegoed. ChatGPT-abonnementen omvatten dit API-gebruik niet.
+
+```bash
+git clone https://github.com/hound83/gewenscht-correct-taalgebruik.git
+cd gewenscht-correct-taalgebruik
+npx wrangler login
+npx wrangler deploy
+npx wrangler secret put OPENAI_API_KEY
+npx wrangler secret put ACCESS_CODE
+```
+
+Gebruik een lange willekeurige toegangscode. De Worker weigert conversies zolang een van beide secrets ontbreekt. Voeg nooit echte sleutels toe aan Git. Voor publiek gebruik: configureer tevens Cloudflare rate limiting of Cloudflare Access om misbruik en API-kosten te beperken. De toegangscode wordt niet opgeslagen door de browsercode.
+
+Lokaal: maak een bestand `.dev.vars` met `OPENAI_API_KEY=...` en `ACCESS_CODE=...` en gebruik `npx wrangler dev`. Het standaardmodel is `gpt-4.1-mini`; pas dit desgewenst aan in `wrangler.toml`.
+
+De ingevoerde tekst wordt aan OpenAI verzonden voor verwerking met `store: false`; dit is geen garantie dat er geen tijdelijke service- of beveiligingslogs bestaan. Vermijd vertrouwelijke tekst als het beleid van uw organisatie dit niet toestaat.
+
+## Bouwplan
+
+```text
+public/
+  index.html       Bedieningspaneel
+  style.css        Messing, perkament en mechaniek
+  app.js           Conversie en animaties
+  settings.js      Taalstanden, tijdperken en GPT-instructies
+  machine.svg      Embleem
+src/
+  worker.js        Beveiligde GPT-koppeling
+wrangler.toml      Cloudflare-configuratie
+```
+
+---
+
+<div align="center">
+
+*Dienvolgens rest ons niets dan uwe goedgunstige ingebruikneming te verbeiden.*
+
+</div>
