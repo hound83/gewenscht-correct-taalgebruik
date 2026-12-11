@@ -5,24 +5,26 @@
 <meta name="theme-color" content="#201a17"><meta name="description" content="Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid.">
 <title>Gewenscht Correct Taalgebruik</title>
 <link rel="icon" href="/machine.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"><link rel="stylesheet" href="/compact.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+SC:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/nixie.css?v=1.5.1">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"><link rel="stylesheet" href="/compact.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+SC:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/nixie.css?v=1.5.1"><link rel="stylesheet" href="/chassis.css?v=1.6">
 </head>
 <body><main class="shell">
+<div class="chassis">
 <header class="mast">
-<div class="seal" aria-hidden="true">G<span>·</span>C<span>·</span>T</div>
+<div class="seal" aria-hidden="true"><div class="seal-core">G<span>·</span>C<span>·</span>T</div></div>
 <div class="mast-text"><div class="eyebrow">Bureau voor chronolinguïstisch redres · Est. MCMXIV</div>
 <h1 class="hero-title">Gewenscht Correct Taalgebruik</h1><p class="hero-subtitle">Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid.</p></div>
-<div class="plate"><span>INSTRUMENT № 001 · MK IV</span><em>Het betaamt den mensch zich behoorlijk uit te drukken.</em></div>
+<div class="plate"><span>INSTRUMENT № 001 · MK V</span><em>Het betaamt den mensch zich behoorlijk uit te drukken.</em></div>
 </header>
 <section class="machine" id="machine" data-state="idle" data-mobile-view="input" data-level="0" data-relation="equal" data-has-input="false" aria-label="Chronolinguïstische conversiekamer">
-<div class="mobile-tabs" role="group" aria-label="Schriftuurvenster"><button id="inputTab" type="button" aria-controls="inputPaper" aria-pressed="true">Oorspronkelijk</button><button id="outputTab" type="button" aria-controls="outputPaper" aria-pressed="false">Gerectificeerd</button></div>
+<div class="mobile-tabs" role="group" aria-label="Schriftuurvenster"><button id="inputTab" type="button" aria-controls="inputPaper" aria-pressed="true"><i class="tab-lamp" aria-hidden="true"></i>Oorspronkelijk</button><button id="outputTab" type="button" aria-controls="outputPaper" aria-pressed="false"><i class="tab-lamp" aria-hidden="true"></i>Gerectificeerd</button></div>
 <div class="transit">
 <div class="paper inputpaper" id="inputPaper">
-<div class="paperhead"><span>01 · OORSPRONKELIJKE SCHRIFTUUR</span><span id="counter">0 / 6000</span></div>
+<div class="paperhead"><span><b class="feed-number">01</b> Oorspronkelijke schriftuur</span><span id="counter">0 / 6000</span></div>
+<div class="feed-roller" aria-hidden="true"></div>
 <textarea id="source" aria-label="Oorspronkelijke schriftuur" maxlength="6000" placeholder="Gelieve alhier uwe ongecorrigeerde bewoordingen in te voeren…"></textarea>
 <div class="paperfoot"><button id="clear" class="quiet" type="button">Wissen</button><button id="prompt" class="quiet prompt" type="button" title="Kopieer de samengestelde opdracht voor handmatig gebruik in ChatGPT">GPT-opdracht kopiëren</button></div>
 </div>
-<div class="engine"><div class="mechanism">
+<div class="engine"><div class="feed-bridge" aria-hidden="true"><span></span><i></i><span></span></div><div class="mechanism">
 <div class="machineplate"><span>CHRONO · LEXICA</span><span class="status"><i></i><b id="status">In afwachting</b></span></div>
 <div class="wheel-assembly">
 <div class="wheel-bay"><div class="instrument-label">Tijdperk der spelling</div><svg id="timewheel" class="timewheel" viewBox="0 0 260 260" role="group" aria-label="Tijdperkenschijf: kies een der vijf tijdperken"></svg></div>
@@ -44,12 +46,14 @@
 <div class="engraving">Gemeenzaamheid in · Wellevendheid uit.</div>
 </div></div>
 <div class="paper outputpaper" id="outputPaper">
-<div class="paperhead"><span>02 · GERECTIFICEERDE SCHRIFTUUR</span><span id="outcount">—</span></div>
+<div class="paperhead"><span><b class="feed-number">02</b> Gerectificeerde schriftuur</span><span id="outcount">—</span></div>
+<div class="feed-roller" aria-hidden="true"></div>
 <textarea id="result" aria-label="Gerectificeerde schriftuur" readonly placeholder="Alhier zal de gerectificeerde schriftuur verschijnen…"></textarea>
 <div class="paperfoot"><button id="copy" class="quiet" type="button" disabled>Kopiëren</button><button id="download" class="quiet" type="button" disabled>Bewaren .txt</button></div>
 </div>
 </div>
-<div class="machine-footer"><div class="proverbs"><span>Geen gemeenzaamheid zonder redres.</span><span>Deemoed vóór voortvarendheid.</span><span>Wellevendheid kent geene tijdsgrens.</span></div><p class="privacy-note"><span id="quotaReadout">Gezamenlijk contingent: 50 per dag · 500 per maand</span><span class="privacy-detail"> · Tekst via GPT-API; geene toegang tot persoonlijke chats.</span></p></div>
+<div class="machine-footer"><div class="proverbs"><span>Geen gemeenzaamheid zonder redres.</span><span>Deemoed vóór voortvarendheid.</span><span>Wellevendheid kent geene tijdsgrens.</span></div><p class="privacy-note"><span id="quotaReadout">Gezamenlijk contingent: 100 per dag · 1.500 per maand</span><span class="privacy-detail"> · Tekst via GPT-API; geene toegang tot persoonlijke chats.</span></p></div>
 </section>
-<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · v1.5.2 ↗</a></footer>
+</div>
+<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · v1.6 ↗</a></footer>
 </main><script type="module" src="/app.js?v=1.5.2"></script></body></html>

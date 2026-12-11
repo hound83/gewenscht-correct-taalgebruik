@@ -10,8 +10,8 @@ run_worker_first = ["/api/*"]
 [vars]
 OPENAI_MODEL = "gpt-6.2-sol"
 OPENAI_REASONING_EFFORT = "low"
-DAILY_CONVERSIONS = "50"
-MONTHLY_CONVERSIONS = "500"
+DAILY_CONVERSIONS = "100"
+MONTHLY_CONVERSIONS = "1500"
 
 [[durable_objects.bindings]]
 name = "QUOTA"
