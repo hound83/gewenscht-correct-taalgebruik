@@ -2,7 +2,6 @@ import {DurableObject} from "cloudflare:workers";
 import {makePrompt} from "../public/settings.js";
 const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const encoder=new TextEncoder();
-async function equal(a,b){const x=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(a))),y=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(b)));let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;}
 function limit(v,fallback){const n=Number(v);return Number.isSafeInteger(n)&&n>=0&&n<=10000?n:fallback;}
 export class ConversionQuota extends DurableObject {
   constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env;this.sql=ctx.storage.sql;this.sql.exec("CREATE TABLE IF NOT EXISTS quota (id INTEGER PRIMARY KEY, day TEXT NOT NULL, month TEXT NOT NULL, daily INTEGER NOT NULL, monthly INTEGER NOT NULL)");}
@@ -25,8 +24,7 @@ export default {async fetch(request,env){
   if(url.pathname!=="/api/rewrite")return json({error:"Onbekende bestemming."},404);
   if(request.method!=="POST")return json({error:"Gebruik POST."},405);
   if(request.headers.get("Origin")!==url.origin)return json({error:"Niet-toegestane herkomst."},403);
-  if(!env.OPENAI_API_KEY||!env.ACCESS_CODE||!env.QUOTA)return json({error:"De machine behoeft nog hare geheime sleutels of quotumvoorziening."},503);
-  if(!(await equal(request.headers.get("X-Access-Code")||"",env.ACCESS_CODE)))return json({error:"De toegangscode is niet juist."},401);
+  if(!env.OPENAI_API_KEY||!env.QUOTA)return json({error:"De machine behoeft nog hare API-sleutel of quotumvoorziening."},503);
   let data,prompt;try{
     if(Number(request.headers.get("Content-Length"))>40000)return json({error:"De schriftuur is te omvangrijk."},413);
     const raw=await request.text();if(raw.length>40000)return json({error:"De schriftuur is te omvangrijk."},413);
