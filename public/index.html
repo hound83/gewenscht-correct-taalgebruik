@@ -5,28 +5,28 @@
 <meta name="theme-color" content="#201a17"><meta name="description" content="Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid.">
 <title>Gewenscht Correct Taalgebruik</title>
 <link rel="icon" href="/machine.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"><link rel="stylesheet" href="/compact.css">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mechanism.css"><link rel="stylesheet" href="/compact.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+SC:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/nixie.css?v=1.5">
 </head>
 <body><main class="shell">
 <header class="mast">
 <div class="seal" aria-hidden="true">G<span>·</span>C<span>·</span>T</div>
 <div class="mast-text"><div class="eyebrow">Bureau voor chronolinguïstisch redres · Est. MCMXIV</div>
-<h1>Gewenscht Correct Taalgebruik</h1><p>Een tijd-woord-machine ter bevordering der schriftelijke betamelijkheid.</p></div>
-<div class="plate"><span>INSTRUMENT № 001 · MK III</span><em>Het betaamt den mensch zich behoorlijk uit te drukken.</em></div>
+<h1 class="hero-title">Gewenscht Correct Taalgebruik</h1><p class="hero-subtitle">Een chronolinguïstisch instrument ter bevordering der schriftelijke betamelijkheid.</p></div>
+<div class="plate"><span>INSTRUMENT № 001 · MK IV</span><em>Het betaamt den mensch zich behoorlijk uit te drukken.</em></div>
 </header>
-<section class="machine" id="machine" data-state="idle" data-mobile-view="input" aria-label="Chronolinguïstische conversiekamer">
+<section class="machine" id="machine" data-state="idle" data-mobile-view="input" data-level="0" data-relation="equal" data-has-input="false" aria-label="Chronolinguïstische conversiekamer">
 <div class="mobile-tabs" role="group" aria-label="Schriftuurvenster"><button id="inputTab" type="button" aria-controls="inputPaper" aria-pressed="true">Oorspronkelijk</button><button id="outputTab" type="button" aria-controls="outputPaper" aria-pressed="false">Gerectificeerd</button></div>
 <div class="transit">
 <div class="paper inputpaper" id="inputPaper">
 <div class="paperhead"><span>01 · OORSPRONKELIJKE SCHRIFTUUR</span><span id="counter">0 / 6000</span></div>
 <textarea id="source" aria-label="Oorspronkelijke schriftuur" maxlength="6000" placeholder="Gelieve alhier uwe ongecorrigeerde bewoordingen in te voeren…"></textarea>
-<div class="paperfoot"><button id="clear" class="quiet" type="button">Wissen</button><button id="prompt" class="quiet prompt" type="button" title="Kopieer de samengestelde opdracht voor handmatig gebruik in ChatGPT">GPT-opdracht kopiëren</button></div>
+<div class="paperfoot"><div class="demo-wrap"><label class="sr-only" for="demo">Demonstratiestand</label><select id="demo" class="demo-select" title="Kies desgewenst een demonstratietekst"><option value="">Demonstratie…</option><option value="thanks">Erkentelijkheid</option><option value="review">Verzoek om consideratie</option><option value="offer">Offertecorrespondentie</option></select></div><button id="clear" class="quiet" type="button">Wissen</button><button id="prompt" class="quiet prompt" type="button" title="Kopieer de samengestelde opdracht voor handmatig gebruik in ChatGPT">GPT-opdracht kopiëren</button></div>
 </div>
 <div class="engine"><div class="mechanism">
 <div class="machineplate"><span>CHRONO · LEXICA</span><span class="status"><i></i><b id="status">In afwachting</b></span></div>
 <div class="wheel-assembly">
 <div class="wheel-bay"><div class="instrument-label">Tijdperk der spelling</div><svg id="timewheel" class="timewheel" viewBox="0 0 260 260" role="group" aria-label="Tijdperkenschijf: kies een der vijf tijdperken"></svg></div>
-<div class="drive-bay"><div class="dial-window"><span>TIJDTABULA</span><strong id="year">1914</strong><small id="eraShort">1910–1918</small></div>
+<div class="drive-bay"><div class="dial-window nixie-panel"><span>TIJDTABULA</span><div id="year" class="nixie-year" role="img" aria-label="1914"><span class="nixie-digit" aria-hidden="true"><b>1</b></span><span class="nixie-digit" aria-hidden="true"><b>9</b></span><span class="nixie-digit" aria-hidden="true"><b>1</b></span><span class="nixie-digit" aria-hidden="true"><b>4</b></span></div><small id="eraShort">1910–1918</small></div>
 <div class="gearbox" aria-hidden="true"><svg id="gearwheel" viewBox="0 0 260 116"></svg><div class="gear-caption"><i></i> AANDRIJVING <i></i></div></div>
 <div class="lexical-belt" aria-hidden="true"><div class="belt-track"><span>A a · B b · C c · Æ æ · ſ s · IJ ij · CH sch · OE oe · </span><span>A a · B b · C c · Æ æ · ſ s · IJ ij · CH sch · OE oe · </span></div></div>
 </div>
@@ -34,11 +34,10 @@
 <select id="era" hidden aria-label="Tijdperk der spelling"></select>
 <div class="era-controls"><button id="eraOlder" type="button" title="Ouder tijdperk" aria-label="Ouder tijdperk">‹</button><span id="eraReadout" aria-live="polite"></span><button id="eraNewer" type="button" title="Nieuwer tijdperk" aria-label="Nieuwer tijdperk">›</button></div>
 <div class="control-deck">
-<div class="levelbox"><div class="instrument-label" id="levelLabel">Mate der stilistische interventie</div><div id="levels" class="levels" role="group" aria-labelledby="levelLabel"></div><p id="levelDescription" class="hint" aria-live="polite"></p></div>
+<div class="levelbox"><div class="instrument-label" id="levelLabel">Mate der stilistische interventie</div><div class="relation-legend" aria-hidden="true"><span class="upper">Bovengesteld</span><span class="equal">Gelijk</span><span class="lower">Ondergeschikt</span></div><div id="levels" class="levels" role="group" aria-labelledby="levelLabel"></div><div class="relation-readout" aria-hidden="true"><span id="relationText">Gelijkwaardige betrekking</span><span id="levelIndicator">0</span></div><p id="levelDescription" class="hint" aria-live="polite"></p></div>
 <div class="selector-row"><label for="length">Omvang</label><select id="length"></select></div>
-<div class="selector-row"><label for="format">Vorm</label><select id="format"></select></div>
 </div>
-<button id="run" class="lever" type="button"><span aria-hidden="true">⚙</span> Onderwerp aan stilistisch redres</button>
+<div class="nixie-status" aria-hidden="true"><div class="pilot-tube input-lamp"><span class="glass-bulb"><i></i></span><small>INVOER</small></div><div class="pilot-tube process-lamp"><span class="glass-bulb"><i></i></span><small>REDRES</small></div><div class="pilot-tube output-lamp"><span class="glass-bulb"><i></i></span><small>UITVOER</small></div><div class="pilot-tube error-lamp"><span class="glass-bulb"><i></i></span><small>STORING</small></div></div><button id="run" class="lever" type="button"><span aria-hidden="true">⚙</span> Onderwerp aan stilistisch redres</button>
 <div class="progress" role="progressbar" aria-label="Conversie-indicatie" aria-valuetext="In afwachting"><div id="progressBar"></div></div>
 <div class="stage" id="stage" role="status" aria-live="polite">De machine verkeert in ruste.</div>
 <p class="error" id="error" role="alert" hidden></p>
@@ -52,5 +51,5 @@
 </div>
 <div class="machine-footer"><div class="proverbs"><span>Geen gemeenzaamheid zonder redres.</span><span>Deemoed vóór voortvarendheid.</span><span>Wellevendheid kent geene tijdsgrens.</span></div><p class="privacy-note"><span id="quotaReadout">Gezamenlijk contingent: 50 per dag · 500 per maand</span><span class="privacy-detail"> · Tekst via GPT-API; geene toegang tot persoonlijke chats.</span></p></div>
 </section>
-<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · v1.4 ↗</a></footer>
-</main><script type="module" src="/app.js"></script></body></html>
+<footer><span>Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.</span><a href="https://github.com/hound83/gewenscht-correct-taalgebruik">Technische verantwoording · v1.5 ↗</a></footer>
+</main><script type="module" src="/app.js?v=1.5"></script></body></html>
