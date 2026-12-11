@@ -9,7 +9,7 @@ export class ConversionQuota extends DurableObject {
   async fetch(request){
     if(request.method!=="POST")return json({error:"Ongeldige aanvraag."},405);
     const date=new Date().toISOString().slice(0,10),month=date.slice(0,7);
-    const dailyLimit=limit(this.env.DAILY_CONVERSIONS,20),monthlyLimit=limit(this.env.MONTHLY_CONVERSIONS,100);
+    const dailyLimit=limit(this.env.DAILY_CONVERSIONS,50),monthlyLimit=limit(this.env.MONTHLY_CONVERSIONS,500);
     return this.ctx.storage.transactionSync(()=>{
       const previous=[...this.sql.exec("SELECT * FROM quota WHERE id=1")][0];
       const daily=previous?.day===date?previous.daily:0,monthly=previous?.month===month?previous.monthly:0;

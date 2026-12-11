@@ -11,7 +11,7 @@
 ![Cloudflare Workers](https://img.shields.io/badge/Hosting-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/Taalmechanisme-GPT--6.2%20Sol-87673d?style=flat-square)
 ![JavaScript](https://img.shields.io/badge/Frontend-Vanilla%20JS-d8b77c?style=flat-square)
-![Status](https://img.shields.io/badge/Versie-1.1-69835b?style=flat-square)
+![Status](https://img.shields.io/badge/Versie-1.2-69835b?style=flat-square)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## De inrichting der machine
 
-Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bewoordingen worden omgesmeed tot keurige schriftuur. Messing, perkament, een tijdmeter, draaiende tandwielen en een geanimeerde uitvoer begeleiden een daadwerkelijke GPT-herschrijving.
+Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bewoordingen worden omgesmeed tot keurige schriftuur. Messing, perkament, een interactieve tijdperkenschijf met vijf sectoren, drie mechanisch gekoppelde tandwielen, een bewegende letterband en gegraveerde spreuken en een geanimeerde uitvoer begeleiden een daadwerkelijke GPT-herschrijving.
 
 **Geen bewoording zij dermate gemeenzaam dat zij niet voor verbetering vatbaar is.**
 
@@ -29,6 +29,8 @@ Een interactieve steampunk-werkplaats waarin hedendaagsche, al te gemeenzame bew
 2. Selecteer het vereischte taalniveau, tijdperk, de omvang en correspondentievorm.
 3. Voer de toegangscode in en onderwerp de schriftuur aan stilistisch redres.
 4. Kopieer of bewaar het resultaat.
+
+Selecteer een tijdperk via de keuzelijst, de sectoren van de tijdschijf of de twee pijlknoppen. De volledige schijf draait naar het gekozen tijdperk, draait tijdens de conversie door en komt vervolgens tot stilstand op de gekozen stand.
 
 De animaties visualiseren de wachttijd en het verschijnen van het antwoord; ze geven geen interne GPT-denkstappen of echte procentuele modelvoortgang weer. Voor gebruik zonder API is de samengestelde GPT-opdracht afzonderlijk te kopiëren.
 
@@ -86,7 +88,7 @@ Gebruik een lange willekeurige toegangscode. De Worker weigert conversies zolang
 
 ### Contingentering der rectificaties
 
-De server reserveert vóór iedere GPT-aanroep één plaats in een centraal, persistent quotum (SQLite Durable Object). Standaard zijn 20 pogingen per UTC-dag en 100 per UTC-kalendermaand toegestaan, voor alle bezoekers gezamenlijk. Ook mislukte upstream-aanroepen tellen mee. De quota zijn via `DAILY_CONVERSIONS` en `MONTHLY_CONVERSIONS` in `wrangler.toml` aanpasbaar; 0 blokkeert alle aanvragen. De invoer is beperkt tot 6000 tekens / 12000 UTF-8 bytes, de uitvoer inclusief redeneertokens tot 4000 tokens. De quota beperken het aantal aanvragen, maar vormen geen exact dollarbudget. Configureer daarnaast een afzonderlijk OpenAI-project met een afgedwongen bestedingslimiet, indien beschikbaar, en schakel automatisch opwaarderen uit. OpenAI-limieten kunnen vertraagd worden gehandhaafd. De Durable Object-binding en SQLite-migratie worden automatisch door Wrangler aangemaakt.
+De server reserveert vóór iedere GPT-aanroep één plaats in een centraal, persistent quotum (SQLite Durable Object). Standaard zijn 50 pogingen per UTC-dag en 500 per UTC-kalendermaand toegestaan, voor alle bezoekers gezamenlijk. Ook mislukte upstream-aanroepen tellen mee. De quota zijn via `DAILY_CONVERSIONS` en `MONTHLY_CONVERSIONS` in `wrangler.toml` aanpasbaar; 0 blokkeert alle aanvragen. De invoer is beperkt tot 6000 tekens / 12000 UTF-8 bytes, de uitvoer inclusief redeneertokens tot 4000 tokens. De quota beperken het aantal aanvragen, maar vormen geen exact dollarbudget. Configureer daarnaast een afzonderlijk OpenAI-project met een afgedwongen bestedingslimiet, indien beschikbaar, en schakel automatisch opwaarderen uit. OpenAI-limieten kunnen vertraagd worden gehandhaafd. De Durable Object-binding en SQLite-migratie worden automatisch door Wrangler aangemaakt.
 
 Lokaal: maak een bestand `.dev.vars` met `OPENAI_API_KEY=...` en `ACCESS_CODE=...` en gebruik `npx wrangler dev`. Het standaardmodel is `gpt-6.2-sol` met redeneerinspanning `low`; pas dit desgewenst aan in `wrangler.toml`.
 
@@ -99,6 +101,8 @@ public/
   index.html       Bedieningspaneel
   style.css        Messing, perkament en mechaniek
   app.js           Conversie en animaties
+  mechanism.js     Draaibare tijdschijf en gekoppelde raderen
+  mechanism.css    Verfijnde behuizing, gravures en animaties
   settings.js      Taalstanden, tijdperken en GPT-instructies
   machine.svg      Embleem
 src/
